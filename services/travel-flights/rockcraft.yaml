@@ -1,0 +1,17 @@
+# Same shape as `rockcraft init --profile go-framework` produces, trimmed.
+# The go-framework extension builds the Go module in this directory and runs
+# the binary as a Pebble service, so `name` must equal the last element of the
+# module path in go.mod.
+name: travel-flights
+base: bare
+build-base: ubuntu@24.04
+version: "0.1"
+summary: Read-only flights catalogue API
+description: |
+  A small REST service with in-memory sample data, a /healthz endpoint and
+  Prometheus metrics. Part of the microcloud-homelab sandbox.
+platforms:
+  amd64:
+
+extensions:
+  - go-framework

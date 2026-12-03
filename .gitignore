@@ -1,6 +1,9 @@
 bin/
+dist/
 infra/local.env
 *.rock
 *.charm
+# Written by infra/build.sh before each charm pack
+services/*/charm/version
 .terraform/
 *.tfstate*
