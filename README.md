@@ -1,6 +1,6 @@
 # microcloud-homelab
 
-A learning sandbox for the Canonical stack, end to end, on one machine: MicroCloud, LXD, Canonical Kubernetes, Juju, rocks, charms, COS Lite and DORA metrics. There is no redundancy by design, and a reboot takes everything down.
+A learning sandbox for the Canonical stack, end to end, on one machine: MicroCloud, LXD, Canonical Kubernetes, Juju, rocks, charms, COS Lite and DORA metrics. There is no redundancy by design: a reboot interrupts every service until the host is back. Nothing is lost, and the runbook lists the few things to restart by hand.
 
 ![Single-node learning version: one Ubuntu host running a single-member MicroCloud, with one LXD VM for Canonical Kubernetes holding the travel-lab, travel-prod and cos Juju models](docs/images/single-node-learning-version.png)
 
