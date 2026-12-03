@@ -2,7 +2,7 @@
 
 Every command, in order, with how to check it worked. Run one numbered step at a time and check the "Verify" lines before moving on.
 
-**Status:** phase A has been run and verified. Phases B to G were written from the current docs on 2026-12-03 and have not been run on this host yet. Steps that rest on an inference rather than a documented command are marked *(unverified)*; the Troubleshooting section at the end lists the fallback for each.
+**Status:** phase A and steps B1 to B4 have been run and verified on this host. The rest of phases B to G was written from the current docs on 2026-12-03 and has not been run here yet. Steps that rest on an inference rather than a documented command are marked *(unverified)*; the Troubleshooting section at the end lists the fallback for each.
 
 Rough time on a USB 2.0 disk: B 30 min, C 10 min, D 15 min, E 30 min, F 30 min, G 15 min. Most of it is downloads and builds.
 
@@ -182,7 +182,7 @@ Verify: `lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS "$USB_DISK_ID"` shows one line, n
 
 ### B3. Initialise a single-member MicroCloud
 
-LXD only: MicroCeph and MicroOVN are not installed, so MicroCloud configures neither. The preseed below is assembled from the documented keys *(unverified: the docs have no single-member example)*.
+LXD only: MicroCeph and MicroOVN are not installed, so MicroCloud configures neither. The docs have no single-member preseed example; the one below is assembled from the documented keys and worked as written on MicroCloud 3.4.1.
 
 ```bash
 LOOKUP_SUBNET=$(python3 -c "import ipaddress,os; print(ipaddress.ip_interface(os.environ['HOST_IP_CIDR']).network)")
@@ -207,7 +207,7 @@ Verify:
 lxc cluster list                 # one member, your hostname, ONLINE
 lxc storage list                 # pool "local", driver zfs, state CREATED
 lxc storage info local           # total space close to the size of the USB disk
-lxc network list                 # may show lxdfan0: MicroCloud falls back to the Ubuntu Fan without OVN
+lxc network list                 # shows lxdfan0 (managed): MicroCloud falls back to the Ubuntu Fan without OVN
 ```
 
 ### B4. Make ZFS bearable on USB 2.0 flash (optional, recommended)
@@ -219,7 +219,7 @@ sudo apt-get install -y zfsutils-linux
 sudo zfs set sync=disabled local
 ```
 
-Verify: `zfs get -H -o value sync local` prints `disabled`.
+Verify: `sudo zfs get -H -o value sync local` prints `disabled`.
 
 ### B5. Create the NAT bridge and make it the default network
 
