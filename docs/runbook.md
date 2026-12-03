@@ -10,12 +10,7 @@ Rough time on a USB 2.0 disk: B 30 min, C 10 min, D 15 min, E 30 min, F 30 min, 
 
 ![Single-node learning version: one Ubuntu host running a single-member MicroCloud, with one LXD VM for Canonical Kubernetes holding the travel-lab, travel-prod and cos Juju models](images/single-node-learning-version.png)
 
-Where this runbook differs from the diagram:
-
-- **Host:** the diagram says Ubuntu 24.04 with about 16 GB of RAM. This build runs on Ubuntu 26.10 with 30 GB, which is why it uses MicroCloud 3 and LXD 6.
-- **Traefik:** the diagram shows Traefik only in the `cos` model. Here each travel model also gets its own Traefik for ingress to the services (phase F3).
-- **Order:** the diagram's steps deploy COS Lite before the two charms. Here the charms go first (phase E) and COS Lite follows (phase F), so each phase can be verified on its own.
-- **Not drawn:** the registry and the DORA exporter both run on the host, next to LXD, not inside Kubernetes.
+The diagram's seven steps map to the phases below: steps 1 to 3 are phase B, step 4 is phase C, step 5 is phases D and E, step 6 is phase F and step 7 is phase G.
 
 ## Host
 
